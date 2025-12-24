@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Business Goal Planning Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="page">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h1>Business Goal Planning Agent (Gemini)</h1>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+
+      <div class="flash-messages">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <ul>
+              {% for m in messages %}
+                <li>{{ m }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+      </div>
+
+      <h2>Create an AI goal</h2>
+      <form method="post" action="{{ url_for('create_goal') }}">
+        <div class="form-row">
+          <label>Shop / Business name</label>
+          <input name="business" required>
+        </div>
+
+        <div class="form-row">
+          <label>Goal type</label>
+          <select name="goal_type">
+            <option value="SMART">SMART</option>
+            <option value="OKR">OKR</option>
+          </select>
+        </div>
+
+        <button type="submit">Create goal</button>
+      </form>
+
+      <h2 style="margin-top:24px;">Your saved goals</h2>
+      <ul class="goals-list">
+        {% for g in goals %}
+          <li class="goal-card">
+            <div class="goal-header">
+              {{ g[0] }}: {{ g[1] }}
+            </div>
+            <div class="goal-body">
+              {{ g[2] }}
+            </div>
+            <div class="goal-target">
+              Target: {{ g[3] }}
+            </div>
+          </li>
+        {% else %}
+          <li>No goals yet. Create one above.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </body>
+</html>
